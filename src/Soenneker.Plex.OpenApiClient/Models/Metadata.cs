@@ -513,8 +513,14 @@ namespace Soenneker.Plex.OpenApiClient.Models
 #endif
         /// <summary>In units of seconds since the epoch, returns the time at which the item was last changed (e.g. had its metadata updated).</summary>
         public int? UpdatedAt { get; set; }
-        /// <summary>Whether to display the original title.</summary>
-        public bool? UseOriginalTitle { get; set; }
+        /// <summary>Whether to display the original title. Plex may return a boolean or the string &apos;0&apos; (false) or &apos;1&apos; (true).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Plex.OpenApiClient.Models.Metadata.Metadata_useOriginalTitle? UseOriginalTitle { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Plex.OpenApiClient.Models.Metadata.Metadata_useOriginalTitle UseOriginalTitle { get; set; }
+#endif
         /// <summary>When the user has rated an item, this contains the user rating</summary>
         public float? UserRating { get; set; }
         /// <summary>When a users has completed watched or listened to an item, this attribute contains the number of consumptions.</summary>
@@ -636,7 +642,7 @@ namespace Soenneker.Plex.OpenApiClient.Models
                 { "titleSort", n => { TitleSort = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetIntValue(); } },
-                { "useOriginalTitle", n => { UseOriginalTitle = n.GetBoolValue(); } },
+                { "useOriginalTitle", n => { UseOriginalTitle = n.GetObjectValue<global::Soenneker.Plex.OpenApiClient.Models.Metadata.Metadata_useOriginalTitle>(global::Soenneker.Plex.OpenApiClient.Models.Metadata.Metadata_useOriginalTitle.CreateFromDiscriminatorValue); } },
                 { "userRating", n => { UserRating = n.GetFloatValue(); } },
                 { "viewCount", n => { ViewCount = n.GetIntValue(); } },
                 { "viewOffset", n => { ViewOffset = n.GetIntValue(); } },
@@ -730,7 +736,7 @@ namespace Soenneker.Plex.OpenApiClient.Models
             writer.WriteStringValue("titleSort", TitleSort);
             writer.WriteStringValue("type", Type);
             writer.WriteIntValue("updatedAt", UpdatedAt);
-            writer.WriteBoolValue("useOriginalTitle", UseOriginalTitle);
+            writer.WriteObjectValue<global::Soenneker.Plex.OpenApiClient.Models.Metadata.Metadata_useOriginalTitle>("useOriginalTitle", UseOriginalTitle);
             writer.WriteFloatValue("userRating", UserRating);
             writer.WriteIntValue("viewCount", ViewCount);
             writer.WriteIntValue("viewedLeafCount", ViewedLeafCount);
@@ -838,6 +844,75 @@ namespace Soenneker.Plex.OpenApiClient.Models
                 if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
                 var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
                 var result = new global::Soenneker.Plex.OpenApiClient.Models.Metadata.Metadata_skipParent();
+                if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedBoolean && parseNode.GetBoolValue() is bool booleanValue)
+                {
+                    result.Boolean = booleanValue;
+                }
+                else if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedString && parseNode.GetStringValue() is string stringValue)
+                {
+                    result.String = stringValue;
+                }
+                return result;
+            }
+            /// <summary>
+            /// The deserialization information for the current model
+            /// </summary>
+            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
+            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+            {
+                return new Dictionary<string, Action<IParseNode>>();
+            }
+            /// <summary>
+            /// Serializes information the current object
+            /// </summary>
+            /// <param name="writer">Serialization writer to use to serialize this model</param>
+            public virtual void Serialize(ISerializationWriter writer)
+            {
+            // Empty composed wrappers serialize as JSON null.
+            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
+            if (Boolean == null && String == null) { writer.WriteNullValue(null); return; }
+
+                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+                if(Boolean != null)
+                {
+                    writer.WriteBoolValue(null, Boolean);
+                }
+                else if(String != null)
+                {
+                    writer.WriteStringValue(null, String);
+                }
+            }
+        }
+        /// <summary>
+        /// Composed type wrapper for classes <see cref="bool"/>, <see cref="string"/>
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class Metadata_useOriginalTitle : IComposedTypeWrapper, IParsable
+        {
+            /// <summary>Composed type representation for type <see cref="bool"/></summary>
+            public bool? Boolean { get; set; }
+            /// <summary>Composed type representation for type <see cref="string"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? String { get; set; }
+#nullable restore
+#else
+            public string String { get; set; }
+#endif
+            /// <summary>
+            /// Creates a new instance of the appropriate class based on discriminator value
+            /// </summary>
+            /// <returns>A <see cref="global::Soenneker.Plex.OpenApiClient.Models.Metadata.Metadata_useOriginalTitle"/></returns>
+            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
+            public static global::Soenneker.Plex.OpenApiClient.Models.Metadata.Metadata_useOriginalTitle CreateFromDiscriminatorValue(IParseNode parseNode)
+            {
+            // A null union input must not initialize an object branch.
+            if (global::System.Object.ReferenceEquals(parseNode, null)) throw new global::System.ArgumentNullException(nameof(parseNode));
+            if (parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) return new global::Soenneker.Plex.OpenApiClient.Models.Metadata.Metadata_useOriginalTitle();
+
+                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
+                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
+                var result = new global::Soenneker.Plex.OpenApiClient.Models.Metadata.Metadata_useOriginalTitle();
                 if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedBoolean && parseNode.GetBoolValue() is bool booleanValue)
                 {
                     result.Boolean = booleanValue;
